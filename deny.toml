@@ -74,6 +74,13 @@ ignore = [
     { id = "RUSTSEC-2026-0370", reason = "zvariant via buzz-mesh-smoke → mesh-llm → keyring 4 → secret-service 5 → zbus 5; unmaintained, not vulnerable" },
     { id = "RUSTSEC-2026-0371", reason = "zbus_names via buzz-mesh-smoke → mesh-llm → keyring 4 → secret-service 5 → zbus 5; unmaintained, not vulnerable" },
     { id = "RUSTSEC-2026-0372", reason = "zvariant_derive via buzz-mesh-smoke → mesh-llm → keyring 4 → secret-service 5 → zbus 5; unmaintained, not vulnerable" },
+    # curve25519-dalek AVX-512 backend can miscompute scalar multiplication on an
+    # attacker-chosen point. 5.x is bumped to the fixed 5.1.0. 4.1.3 remains only
+    # via buzz-mesh-smoke / desktop -> mesh-llm v0.76.2 -> crypto_box 0.9.1; on
+    # 4.0-4.1.3 the AVX-512 backend is selected only on a nightly compiler, and
+    # rust-toolchain.toml pins stable 1.98.1, so it is not compiled in. Remove on
+    # the mesh-llm bump that drops curve25519-dalek 4.
+    { id = "RUSTSEC-2026-0620", reason = "curve25519-dalek 4.1.3 via mesh-llm v0.76.2 -> crypto_box; AVX-512 backend needs nightly, toolchain pinned to stable; 5.x bumped to fixed 5.1.0" },
     # kube's `openssl-tls` connector trusts the default CA store on top of the
     # configured cluster CA. kube is built with `rustls-tls` only (workspace
     # Cargo.toml), so the affected connector isn't compiled in. Remove on the
